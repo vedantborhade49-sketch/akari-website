@@ -232,7 +232,9 @@ function RestaurantIndustryCard({
         opacity: isDimmed ? 0.52 : 1,
       }}
       transition={{ duration: shouldReduceMotion ? 0.01 : 0.55, ease: CINEMATIC_EASE }}
-      className="relative min-h-[540px] lg:min-h-[620px] border-2 border-ink overflow-hidden flex flex-col justify-between p-6 sm:p-8 lg:p-10 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-vermilion"
+      className={`relative min-h-[540px] lg:min-h-[620px] border-2 border-ink overflow-hidden flex flex-col justify-between p-6 sm:p-8 lg:p-10 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-vermilion ${
+        isCompactViewport && isActive ? 'ring-2 ring-vermilion ring-offset-2 ring-offset-cream' : ''
+      }`}
       style={{
         backgroundColor: showRich ? '#A83212' : '#FAF5ED',
         transition: shouldReduceMotion
@@ -267,7 +269,6 @@ function RestaurantIndustryCard({
         <motion.img
           src={INDUSTRY_ASSETS.hospitality.primaryImage}
           alt="Warm culinary dining room and plated gastronomy"
-          loading="lazy"
           initial={false}
           animate={{
             scale: shouldReduceMotion ? 1 : showRich ? 1 : 1.06,
@@ -377,7 +378,6 @@ function RestaurantIndustryCard({
           <img
             src={INDUSTRY_ASSETS.hospitality.detailImage}
             alt="Close-up culinary craft texture"
-            loading="lazy"
             className="w-full h-full object-cover"
           />
           <span className="absolute -bottom-2.5 left-2 bg-ink text-cream font-space text-[9px] font-bold tracking-widest px-1.5 py-0.5 uppercase">
@@ -388,38 +388,42 @@ function RestaurantIndustryCard({
 
       {/* Bottom Editorial Title, Supporting Copy & Action */}
       <div className="relative z-20 pt-12 space-y-5">
-        {/* Thin animated menu divider rule */}
         <motion.div
-          aria-hidden="true"
           initial={false}
           animate={{
-            scaleX: showRich ? 1 : 0.32,
-            opacity: showRich ? 0.75 : 0.35,
+            y: shouldReduceMotion || isCompactViewport ? 0 : showRich ? 0 : 96,
           }}
           transition={{ duration: dur, ease: CINEMATIC_EASE }}
-          className="h-[1px] w-full origin-left"
-          style={{ backgroundColor: showRich ? '#F4EBDD' : '#211B18' }}
-        />
-
-        <motion.h3
-          initial={false}
-          animate={{
-            y: shouldReduceMotion ? 0 : showRich ? -2 : 0,
-          }}
-          transition={{ duration: dur, ease: CINEMATIC_EASE }}
-          className="font-anton uppercase leading-[0.9] tracking-tight text-4xl sm:text-5xl xl:text-[3.4rem] transition-colors duration-500"
-          style={{ color: showRich ? '#F4EBDD' : '#211B18' }}
+          className="space-y-5 will-change-transform"
         >
-          RESTAURANTS &amp; <br />
-          HOSPITALITY
-        </motion.h3>
+          {/* Thin animated menu divider rule */}
+          <motion.div
+            aria-hidden="true"
+            initial={false}
+            animate={{
+              scaleX: showRich ? 1 : 0.32,
+              opacity: showRich ? 0.75 : 0.35,
+            }}
+            transition={{ duration: dur, ease: CINEMATIC_EASE }}
+            className="h-[1px] w-full origin-left"
+            style={{ backgroundColor: showRich ? '#F4EBDD' : '#211B18' }}
+          />
+
+          <h3
+            className="font-anton uppercase leading-[0.9] tracking-tight text-4xl sm:text-5xl xl:text-[3.4rem] transition-colors duration-500"
+            style={{ color: showRich ? '#F4EBDD' : '#211B18' }}
+          >
+            RESTAURANTS &amp; <br />
+            HOSPITALITY
+          </h3>
+        </motion.div>
 
         {/* Supporting Text & Editorial Tags */}
         <motion.div
           initial={false}
           animate={{
             opacity: showRich ? 1 : 0,
-            y: shouldReduceMotion ? 0 : showRich ? 0 : 16,
+            y: shouldReduceMotion ? 0 : showRich ? 0 : 18,
           }}
           transition={{ duration: dur, ease: CINEMATIC_EASE }}
           className={`space-y-4 ${showRich ? 'pointer-events-auto' : 'pointer-events-none'}`}
@@ -451,21 +455,21 @@ function RestaurantIndustryCard({
             </MagneticButton>
           </div>
         </motion.div>
-
-        {/* Quiet resting footer indicator on desktop default state */}
-        {!isCompactViewport && (
-          <motion.div
-            initial={false}
-            animate={{ opacity: showRich ? 0 : 0.65 }}
-            transition={{ duration: shouldReduceMotion ? 0.01 : 0.35 }}
-            className="flex items-center justify-between font-space text-[11px] font-bold tracking-widest uppercase text-ink pointer-events-none"
-            aria-hidden="true"
-          >
-            <span>EXPLORE CULINARY DIRECTION</span>
-            <span>[ HOVER ]</span>
-          </motion.div>
-        )}
       </div>
+
+      {/* Quiet resting footer indicator on desktop default state */}
+      {!isCompactViewport && (
+        <motion.div
+          initial={false}
+          animate={{ opacity: showRich ? 0 : 0.65 }}
+          transition={{ duration: shouldReduceMotion ? 0.01 : 0.35 }}
+          className="absolute bottom-6 inset-x-6 sm:inset-x-8 lg:inset-x-10 lg:bottom-8 z-20 flex items-center justify-between font-space text-[11px] font-bold tracking-widest uppercase text-ink pointer-events-none"
+          aria-hidden="true"
+        >
+          <span>EXPLORE CULINARY DIRECTION</span>
+          <span>[ HOVER ]</span>
+        </motion.div>
+      )}
 
       <Crosshairs
         className="absolute inset-0 z-20"
@@ -543,7 +547,9 @@ function RealEstateIndustryCard({
         opacity: isDimmed ? 0.52 : 1,
       }}
       transition={{ duration: shouldReduceMotion ? 0.01 : 0.55, ease: CINEMATIC_EASE }}
-      className="relative min-h-[540px] lg:min-h-[620px] border-2 border-ink overflow-hidden flex flex-col justify-between p-6 sm:p-8 lg:p-10 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gold"
+      className={`relative min-h-[540px] lg:min-h-[620px] border-2 border-ink overflow-hidden flex flex-col justify-between p-6 sm:p-8 lg:p-10 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-gold ${
+        isCompactViewport && isActive ? 'ring-2 ring-gold ring-offset-2 ring-offset-cream' : ''
+      }`}
       style={{
         backgroundColor: showRich ? '#171311' : '#EDE4D5',
         transition: shouldReduceMotion
@@ -586,7 +592,6 @@ function RealEstateIndustryCard({
           <motion.img
             src={INDUSTRY_ASSETS.realestate.primaryImage}
             alt="Contemporary residential architectural facade and glass volume"
-            loading="lazy"
             initial={false}
             animate={{
               scale: shouldReduceMotion ? 1 : showRich ? 1.07 : 1.12,
@@ -694,7 +699,6 @@ function RealEstateIndustryCard({
           <img
             src={INDUSTRY_ASSETS.realestate.detailImage}
             alt="Minimalist luxury property interior architecture"
-            loading="lazy"
             className="w-full h-full object-cover"
           />
           <span className="absolute -bottom-2.5 right-2 bg-gold text-ink font-space text-[9px] font-bold tracking-widest px-1.5 py-0.5 uppercase">
@@ -705,47 +709,51 @@ function RealEstateIndustryCard({
 
       {/* Bottom Architectural Title, Supporting Copy & Action */}
       <div className="relative z-20 pt-12 space-y-5">
-        {/* Fine architectural datum rule with gold marker */}
-        <div className="relative flex items-center">
-          <motion.div
-            aria-hidden="true"
-            initial={false}
-            animate={{
-              scaleX: showRich ? 1 : 0.32,
-              opacity: showRich ? 0.8 : 0.35,
-            }}
-            transition={{ duration: dur, ease: CINEMATIC_EASE }}
-            className="h-[1px] w-full origin-left"
-            style={{ backgroundColor: showRich ? '#B59A69' : '#211B18' }}
-          />
-          <motion.span
-            aria-hidden="true"
-            initial={false}
-            animate={{ opacity: showRich ? 1 : 0 }}
-            transition={{ duration: dur, ease: CINEMATIC_EASE }}
-            className="w-1.5 h-1.5 bg-vermilion shrink-0 ml-2"
-          />
-        </div>
-
-        <motion.h3
+        <motion.div
           initial={false}
           animate={{
-            y: shouldReduceMotion ? 0 : showRich ? -2 : 0,
+            y: shouldReduceMotion || isCompactViewport ? 0 : showRich ? 0 : 96,
           }}
           transition={{ duration: dur, ease: CINEMATIC_EASE }}
-          className="font-anton uppercase leading-[0.9] tracking-tight text-4xl sm:text-5xl xl:text-[3.4rem] transition-colors duration-500"
-          style={{ color: showRich ? '#F4EBDD' : '#211B18' }}
+          className="space-y-5 will-change-transform"
         >
-          REAL ESTATE &amp; <br />
-          PROPERTY
-        </motion.h3>
+          {/* Fine architectural datum rule with gold marker */}
+          <div className="relative flex items-center">
+            <motion.div
+              aria-hidden="true"
+              initial={false}
+              animate={{
+                scaleX: showRich ? 1 : 0.32,
+                opacity: showRich ? 0.8 : 0.35,
+              }}
+              transition={{ duration: dur, ease: CINEMATIC_EASE }}
+              className="h-[1px] w-full origin-left"
+              style={{ backgroundColor: showRich ? '#B59A69' : '#211B18' }}
+            />
+            <motion.span
+              aria-hidden="true"
+              initial={false}
+              animate={{ opacity: showRich ? 1 : 0 }}
+              transition={{ duration: dur, ease: CINEMATIC_EASE }}
+              className="w-1.5 h-1.5 bg-vermilion shrink-0 ml-2"
+            />
+          </div>
+
+          <h3
+            className="font-anton uppercase leading-[0.9] tracking-tight text-4xl sm:text-5xl xl:text-[3.4rem] transition-colors duration-500"
+            style={{ color: showRich ? '#F4EBDD' : '#211B18' }}
+          >
+            REAL ESTATE &amp; <br />
+            PROPERTY
+          </h3>
+        </motion.div>
 
         {/* Supporting Text & Architectural Scope */}
         <motion.div
           initial={false}
           animate={{
             opacity: showRich ? 1 : 0,
-            y: shouldReduceMotion ? 0 : showRich ? 0 : 16,
+            y: shouldReduceMotion ? 0 : showRich ? 0 : 18,
           }}
           transition={{ duration: dur, ease: CINEMATIC_EASE }}
           className={`space-y-4 ${showRich ? 'pointer-events-auto' : 'pointer-events-none'}`}
@@ -776,21 +784,21 @@ function RealEstateIndustryCard({
             </MagneticButton>
           </div>
         </motion.div>
-
-        {/* Quiet resting footer indicator on desktop default state */}
-        {!isCompactViewport && (
-          <motion.div
-            initial={false}
-            animate={{ opacity: showRich ? 0 : 0.65 }}
-            transition={{ duration: shouldReduceMotion ? 0.01 : 0.35 }}
-            className="flex items-center justify-between font-space text-[11px] font-bold tracking-widest uppercase text-ink pointer-events-none"
-            aria-hidden="true"
-          >
-            <span>EXPLORE ARCHITECTURAL DIRECTION</span>
-            <span>[ HOVER ]</span>
-          </motion.div>
-        )}
       </div>
+
+      {/* Quiet resting footer indicator on desktop default state */}
+      {!isCompactViewport && (
+        <motion.div
+          initial={false}
+          animate={{ opacity: showRich ? 0 : 0.65 }}
+          transition={{ duration: shouldReduceMotion ? 0.01 : 0.35 }}
+          className="absolute bottom-6 inset-x-6 sm:inset-x-8 lg:inset-x-10 lg:bottom-8 z-20 flex items-center justify-between font-space text-[11px] font-bold tracking-widest uppercase text-ink pointer-events-none"
+          aria-hidden="true"
+        >
+          <span>EXPLORE ARCHITECTURAL DIRECTION</span>
+          <span>[ HOVER ]</span>
+        </motion.div>
+      )}
 
       <Crosshairs
         className="absolute inset-0 z-20"
