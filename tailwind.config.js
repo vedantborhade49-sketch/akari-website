@@ -14,10 +14,10 @@ export default {
           muted: '#DFD0B8',
         },
         vermilion: {
-          DEFAULT: '#C83E17',
-          dark: '#A63110',
-          light: '#DE4D23',
-          soft: '#F5EAE6',
+          DEFAULT: '#E05326',
+          dark: '#C83E17',
+          light: '#EC6B3E',
+          soft: '#FBF0EC',
         },
         ink: {
           DEFAULT: '#211B18',

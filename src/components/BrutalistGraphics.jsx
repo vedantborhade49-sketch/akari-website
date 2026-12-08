@@ -1,7 +1,7 @@
 import React from 'react';
 
 // Authentic Japanese Seigaiha wave arches SVG (青海波)
-export function SeigaihaPattern({ className = '', stroke = '#C83E17', strokeWidth = 1.6 }) {
+export function SeigaihaPattern({ className = '', stroke = '#E05326', strokeWidth = 1.6 }) {
   return (
     <svg
       viewBox="0 0 180 120"
@@ -36,7 +36,7 @@ export function SeigaihaPattern({ className = '', stroke = '#C83E17', strokeWidt
 }
 
 // Expressive Vermilion Painterly Brush Stroke Underline
-export function BrushStroke({ className = '', color = '#C83E17' }) {
+export function BrushStroke({ className = '', color = '#E05326' }) {
   return (
     <svg
       viewBox="0 0 380 32"

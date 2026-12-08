@@ -20,7 +20,7 @@ export default function AboutAkari() {
       {/* Background Halftone & Seigaiha Waves */}
       <div className="absolute inset-0 bg-halftone opacity-25 pointer-events-none" />
       <div className="absolute right-0 bottom-0 w-48 h-32 opacity-30 pointer-events-none hidden sm:block">
-        <SeigaihaPattern className="w-full h-full" stroke="#C83E17" />
+        <SeigaihaPattern className="w-full h-full" stroke="#E05326" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -44,7 +44,7 @@ export default function AboutAkari() {
             <div
               data-cursor="view"
               data-cursor-text="IDENTITY"
-              className="p-8 border-4 border-ink bg-cream-light shadow-2xl relative max-w-md w-full shrink-0 group hover:shadow-[12px_12px_0px_#C83E17] transition-all duration-300"
+              className="p-8 border-4 border-ink bg-cream-light shadow-2xl relative max-w-md w-full shrink-0 group hover:shadow-[12px_12px_0px_#E05326] transition-all duration-300"
             >
               <Crosshairs className="absolute inset-0" color="border-ink" />
               

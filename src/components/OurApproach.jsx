@@ -110,9 +110,9 @@ export default function OurApproach() {
         <div className="relative mb-6 hidden md:block">
           <svg className="w-full h-6" viewBox="0 0 1000 24" fill="none">
             <path d="M 40 12 L 960 12" stroke="#F4EBDD" strokeWidth="1.5" strokeDasharray="4 4" opacity="0.25" />
-            <path d="M 40 12 L 960 12" stroke="#C83E17" strokeWidth="2" className="animate-dash-flow" />
+            <path d="M 40 12 L 960 12" stroke="#E05326" strokeWidth="2" className="animate-dash-flow" />
             {[100, 300, 500, 700, 900].map((cx, i) => (
-              <circle key={i} cx={cx} cy="12" r="4" fill="#C83E17" stroke="#F4EBDD" strokeWidth="1.5" />
+              <circle key={i} cx={cx} cy="12" r="4" fill="#E05326" stroke="#F4EBDD" strokeWidth="1.5" />
             ))}
           </svg>
         </div>

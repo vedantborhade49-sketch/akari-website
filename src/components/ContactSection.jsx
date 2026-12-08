@@ -64,15 +64,15 @@ export default function ContactSection({ onOpenInquiry }) {
       id="contact-section"
       className="relative py-24 md:py-36 px-6 lg:px-14 bg-vermilion text-cream border-b-4 border-ink overflow-hidden selection:bg-ink selection:text-cream"
     >
-      {/* Blurred Atmospheric Background Layer (Ginza Night Skyline & Architecture) */}
+      {/* Blurred Atmospheric Background Layer (Clean, luminous depth without muddying the orange) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
           src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?q=80&w=1600&auto=format&fit=crop"
           alt=""
           loading="lazy"
-          className="w-full h-full object-cover filter blur-[36px] scale-110 opacity-15 mix-blend-multiply"
+          className="w-full h-full object-cover filter blur-[36px] scale-110 opacity-10 mix-blend-soft-light"
         />
-        <div className="absolute inset-0 bg-vermilion/30 mix-blend-multiply pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-vermilion/10 to-transparent pointer-events-none" />
       </div>
 
       {/* Floating Graphic Marks */}

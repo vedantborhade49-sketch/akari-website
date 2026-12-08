@@ -152,15 +152,15 @@ export default function Hero({ onOpenInquiry }) {
       {/* Background Halftone & Texture */}
       <div className="absolute inset-0 bg-halftone opacity-25 pointer-events-none" />
 
-      {/* Blurred Atmospheric Background Layer (Low visibility, Japanese architectural depth) */}
+      {/* Blurred Atmospheric Background Layer (Clean, luminous depth without muddying the orange) */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <img
           src="https://images.unsplash.com/photo-1503899036084-c55cdd92da26?q=80&w=1600&auto=format&fit=crop"
           alt=""
           loading="eager"
-          className="w-full h-full object-cover filter blur-[34px] scale-110 opacity-15 mix-blend-multiply"
+          className="w-full h-full object-cover filter blur-[36px] scale-110 opacity-10 mix-blend-soft-light"
         />
-        <div className="absolute inset-0 bg-vermilion/30 mix-blend-multiply pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-vermilion/10 to-transparent pointer-events-none" />
       </div>
 
       {/* Floating Graphic Accents (Japanese brush seal & crosshair) */}

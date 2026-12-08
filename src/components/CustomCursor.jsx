@@ -236,7 +236,7 @@ export default function CustomCursor() {
           isView || isDrag ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <div className="w-3 h-3 rotate-45 bg-vermilion border border-cream shadow-[0_0_10px_#C83E17] flex items-center justify-center">
+        <div className="w-3 h-3 rotate-45 bg-vermilion border border-cream shadow-[0_0_10px_#E05326] flex items-center justify-center">
           <div className="w-1 h-1 bg-cream" />
         </div>
       </div>

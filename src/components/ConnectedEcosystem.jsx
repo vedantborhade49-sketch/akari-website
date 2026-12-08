@@ -31,7 +31,7 @@ export default function ConnectedEcosystem() {
       badge: 'bg-ink text-cream',
       border: 'border-ink',
       accent: 'text-ink',
-      bgActive: 'bg-ink text-cream shadow-[8px_8px_0px_#C83E17]',
+      bgActive: 'bg-ink text-cream shadow-[8px_8px_0px_#E05326]',
     },
     {
       id: 'social',
@@ -68,7 +68,7 @@ export default function ConnectedEcosystem() {
       {/* Background Halftone & Seigaiha Waves */}
       <div className="absolute inset-0 bg-halftone opacity-15 pointer-events-none" />
       <div className="absolute right-0 top-1/4 w-72 h-44 opacity-20 pointer-events-none hidden lg:block">
-        <SeigaihaPattern className="w-full h-full" stroke="#C83E17" />
+        <SeigaihaPattern className="w-full h-full" stroke="#E05326" />
       </div>
 
       <div className="max-w-7xl mx-auto relative z-10">
@@ -168,7 +168,7 @@ export default function ConnectedEcosystem() {
             {/* Active flowing pulse line */}
             <path
               d="M 50 16 L 950 16"
-              stroke="#C83E17"
+              stroke="#E05326"
               strokeWidth="2.5"
               className="animate-dash-flow"
             />
@@ -180,7 +180,7 @@ export default function ConnectedEcosystem() {
                   cx={cx}
                   cy="16"
                   r={activeNode === idx ? "7" : "5"}
-                  fill={activeNode === idx ? "#C83E17" : "#211B18"}
+                  fill={activeNode === idx ? "#E05326" : "#211B18"}
                   stroke="#F4EBDD"
                   strokeWidth="2"
                 />
@@ -189,7 +189,7 @@ export default function ConnectedEcosystem() {
                     cx={cx}
                     cy="16"
                     r="11"
-                    stroke="#C83E17"
+                    stroke="#E05326"
                     strokeWidth="1.5"
                     fill="none"
                     className="animate-ping"
