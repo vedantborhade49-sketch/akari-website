@@ -1,7 +1,14 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { InkanStamp } from './BrutalistGraphics';
+import {
+  BrushStroke,
+  Crosshairs,
+  DotMatrix,
+  InkanStamp,
+  SeigaihaPattern,
+  VerticalJapaneseGuide,
+} from './BrutalistGraphics';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -10,16 +17,28 @@ const PRINCIPLES = [
     num: '01',
     title: 'CREATIVE DIRECTION',
     subtitle: 'Ideas with intention.',
+    code: 'INTENT // 01',
+    offsetClass: 'lg:w-[86%]',
+    numVariant: 'vermilion',
+    symbol: '○',
   },
   {
     num: '02',
     title: 'MODERN TECHNOLOGY',
     subtitle: 'Built to work.',
+    code: 'SYSTEM // 02',
+    offsetClass: 'lg:ml-auto lg:w-[88%]',
+    numVariant: 'cream-block',
+    symbol: '↗',
   },
   {
     num: '03',
     title: 'MEASURABLE GROWTH',
     subtitle: 'Focused on real business outcomes.',
+    code: 'OUTCOME // 03',
+    offsetClass: 'lg:w-[94%]',
+    numVariant: 'gold',
+    symbol: '✦',
   },
 ];
 
@@ -30,252 +49,146 @@ const TICKER_ITEMS = [
 ];
 
 /**
- * Abstract sculptural Akari visual composition with multi-plane depth,
- * directional lighting gradients, translucent vermilion forms, and a tactile brushstroke.
+ * Right-side brutalist editorial poster collage built from Akari's own visual DNA:
+ * cropped studio print photography, contrasting cream & vermilion blocks,
+ * halftone dot matrices, Seigaiha pattern, brush strokes, and registration marks.
  */
-function AkariSculpturalAnchor({
-  wrapperRef,
-  backLayerRef,
-  midLayerRef,
-  frontLayerRef,
-  orbitRingRef,
-  driftMarkRef,
+function EditorialPosterCollage({
+  collageRef,
+  posterPlateRef,
+  vermilionTicketRef,
+  numeralRef,
+  brushOverlayRef,
 }) {
   return (
     <div
-      ref={wrapperRef}
-      className="relative w-full max-w-[460px] mx-auto aspect-[4/4.3] select-none"
-      style={{ perspective: '1000px' }}
-      aria-hidden="true"
+      ref={collageRef}
+      className="relative w-full max-w-[440px] lg:max-w-none mx-auto pt-4 pb-10 px-2 sm:px-4 select-none"
     >
-      {/* Subtle low-opacity warm red directional atmosphere behind sculpture */}
+      {/* Top-left Dot Matrix halftone bleed */}
       <div
-        className="absolute -inset-6 pointer-events-none rounded-full"
-        style={{
-          background:
-            'radial-gradient(circle at 54% 46%, rgba(200, 62, 23, 0.2) 0%, rgba(200, 62, 23, 0.07) 42%, rgba(33, 27, 24, 0) 72%)',
-        }}
-      />
-
-      {/* Layer 1 (Deep): Architectural paper/ink monolith slab & technical ring */}
-      <div
-        ref={backLayerRef}
-        className="stmt-visual-piece absolute inset-4 will-change-transform"
+        aria-hidden="true"
+        className="stmt-poster-item absolute -top-2 -left-2 sm:-left-4 z-0 pointer-events-none"
       >
-        <div
-          className="w-full h-full border border-cream/15 relative overflow-hidden"
-          style={{
-            background:
-              'linear-gradient(145deg, rgba(44, 36, 32, 0.92) 0%, rgba(22, 18, 16, 0.96) 68%, rgba(16, 13, 11, 1) 100%)',
-            boxShadow:
-              'inset 1px 1px 0 rgba(244, 235, 221, 0.14), 0 32px 64px -20px rgba(0, 0, 0, 0.72)',
-          }}
-        >
-          {/* Subtle fine paper grain inside monolith */}
-          <div className="absolute inset-0 bg-grain-dark opacity-70 pointer-events-none" />
+        <DotMatrix cols={8} rows={5} dotColor="bg-gold/45" />
+      </div>
 
-          {/* Faint circular technical markings */}
-          <svg
-            viewBox="0 0 400 430"
-            className="w-full h-full opacity-55"
-            fill="none"
+      {/* Bottom-right Dot Matrix bleed */}
+      <div
+        aria-hidden="true"
+        className="stmt-poster-item absolute bottom-2 right-0 z-0 pointer-events-none hidden sm:block"
+      >
+        <DotMatrix cols={6} rows={4} dotColor="bg-vermilion/55" />
+      </div>
+
+      {/* Primary Contrast Poster Plate (Warm Cream on Deep Ink) */}
+      <div
+        ref={posterPlateRef}
+        className="stmt-poster-item relative z-10 border-2 border-ink bg-cream text-ink p-4 sm:p-5 shadow-[10px_10px_0px_#C83E17] will-change-transform"
+      >
+        <Crosshairs className="absolute inset-0" color="border-ink" />
+
+        {/* Plate Masthead */}
+        <div className="flex items-center justify-between pb-2.5 mb-3 border-b-2 border-ink font-space text-[10px] font-bold tracking-widest uppercase">
+          <span className="flex items-center gap-2">
+            <span className="w-2 h-2 bg-[#C83E17] inline-block" />
+            <span>PLATE 02 // MANIFESTO</span>
+          </span>
+          <span className="font-mono text-ink/70">NO. 002</span>
+        </div>
+
+        {/* Cropped Brand Artwork Frame with Vermilion Duotone Accent Band */}
+        <div className="relative border-2 border-ink bg-ink overflow-hidden aspect-[4/4.2]">
+          <img
+            src="/hero-art.jpg"
+            alt="Akari Studios brutalist editorial print detail"
+            className="w-full h-full object-cover object-center grayscale contrast-125 scale-105"
+          />
+
+          {/* Bold Akari Vermilion Graphic Band slicing across the print */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 right-0 w-16 sm:w-20 h-full bg-[#C83E17]/85 mix-blend-multiply pointer-events-none"
+          />
+
+          {/* Top-right Seigaiha wave pattern stamp inside frame */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 right-0 w-28 h-20 opacity-85 pointer-events-none overflow-hidden bg-ink/80 border-b-2 border-l-2 border-cream/30"
           >
-            <g ref={orbitRingRef} style={{ transformOrigin: '205px 215px' }}>
-              <circle
-                cx="205"
-                cy="215"
-                r="146"
-                stroke="rgba(181, 154, 105, 0.24)"
-                strokeWidth="0.9"
-                strokeDasharray="3 8"
-              />
-              <circle
-                cx="205"
-                cy="215"
-                r="112"
-                stroke="rgba(244, 235, 221, 0.12)"
-                strokeWidth="0.8"
-              />
-              <line
-                x1="205"
-                y1="52"
-                x2="205"
-                y2="72"
-                stroke="rgba(181, 154, 105, 0.45)"
-                strokeWidth="1"
-              />
-              <line
-                x1="205"
-                y1="358"
-                x2="205"
-                y2="378"
-                stroke="rgba(181, 154, 105, 0.45)"
-                strokeWidth="1"
-              />
-            </g>
+            <SeigaihaPattern className="w-full h-full" stroke="#F4EBDD" strokeWidth={1.4} />
+          </div>
 
-            {/* Hairline architectural cross-axis */}
-            <line
-              x1="36"
-              y1="215"
-              x2="364"
-              y2="215"
-              stroke="rgba(244, 235, 221, 0.08)"
-              strokeWidth="0.8"
-            />
-            <line
-              x1="205"
-              y1="36"
-              x2="205"
-              y2="394"
-              stroke="rgba(244, 235, 221, 0.08)"
-              strokeWidth="0.8"
-            />
-          </svg>
+          {/* Left vertical print crop label */}
+          <div
+            aria-hidden="true"
+            className="absolute top-3 left-3 bg-ink text-cream px-2 py-1 border border-cream/30 font-space text-[9px] font-bold tracking-[0.2em] uppercase"
+          >
+            EXPRESSIVE BRUTALISM
+          </div>
 
-          {/* Corner registration ticks */}
-          <span className="absolute top-2.5 left-2.5 w-2.5 h-2.5 border-t border-l border-gold/50" />
-          <span className="absolute top-2.5 right-2.5 w-2.5 h-2.5 border-t border-r border-gold/50" />
-          <span className="absolute bottom-2.5 left-2.5 w-2.5 h-2.5 border-b border-l border-gold/50" />
-          <span className="absolute bottom-2.5 right-2.5 w-2.5 h-2.5 border-b border-r border-gold/50" />
+          {/* Deliberately Cropped Oversized Poster Numeral "02" */}
+          <div
+            ref={numeralRef}
+            aria-hidden="true"
+            className="absolute -bottom-5 -right-2 pointer-events-none will-change-transform"
+          >
+            <span className="font-anton italic text-[7.5rem] sm:text-[9.5rem] leading-[0.8] text-cream tracking-tighter drop-shadow-[4px_4px_0px_#C83E17]">
+              02
+            </span>
+          </div>
+        </div>
+
+        {/* Plate Footer Specs */}
+        <div className="pt-3 mt-3 border-t border-ink/25 flex items-center justify-between font-space text-[10px] font-bold uppercase tracking-wider text-ink/80">
+          <span>DIRECTION × SYSTEMS</span>
+          <span className="font-mono text-[#C83E17]">TOKYO // GLOBAL</span>
         </div>
       </div>
 
-      {/* Layer 2 (Mid): Layered translucent vermilion geometric planes with directional lighting */}
+      {/* Overlapping Vermilion Editorial Ticket (Canted Stamp Block) */}
       <div
-        ref={midLayerRef}
-        className="stmt-visual-piece absolute inset-0 pointer-events-none will-change-transform"
+        ref={vermilionTicketRef}
+        className="stmt-poster-item relative z-20 -mt-10 sm:-mt-12 mr-4 sm:mr-10 -ml-1 sm:-ml-6 -rotate-2 bg-[#C83E17] text-cream border-2 border-ink p-4 sm:p-5 shadow-[8px_8px_0px_#211B18] will-change-transform"
       >
-        <svg viewBox="0 0 420 450" className="w-full h-full" fill="none">
-          <defs>
-            <linearGradient id="akariPlanePrimary" x1="15%" y1="10%" x2="88%" y2="92%">
-              <stop offset="0%" stopColor="#EC6B3E" stopOpacity="0.88" />
-              <stop offset="52%" stopColor="#C83E17" stopOpacity="0.72" />
-              <stop offset="100%" stopColor="#4E1608" stopOpacity="0.45" />
-            </linearGradient>
+        <div className="flex items-center justify-between gap-4">
+          <div className="bg-cream px-2.5 py-1 border border-ink inline-flex items-center">
+            <img
+              src="/logo1.png"
+              alt="Akari Studios"
+              className="h-5 sm:h-6 w-auto object-contain"
+            />
+          </div>
 
-            <linearGradient id="akariPlaneGlass" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#F4EBDD" stopOpacity="0.22" />
-              <stop offset="45%" stopColor="#C83E17" stopOpacity="0.34" />
-              <stop offset="100%" stopColor="#211B18" stopOpacity="0.18" />
-            </linearGradient>
+          <div className="flex items-center gap-2 font-space text-[10px] font-bold tracking-widest uppercase">
+            <span>信念</span>
+            <span className="w-6 h-[1px] bg-cream/70 inline-block" />
+            <span>→</span>
+          </div>
+        </div>
 
-            <radialGradient id="akariOrbCore" cx="38%" cy="32%" r="65%">
-              <stop offset="0%" stopColor="#F4EBDD" stopOpacity="0.55" />
-              <stop offset="30%" stopColor="#E05326" stopOpacity="0.92" />
-              <stop offset="78%" stopColor="#9E2A0B" stopOpacity="0.88" />
-              <stop offset="100%" stopColor="#2E1109" stopOpacity="0.95" />
-            </radialGradient>
-          </defs>
-
-          {/* Back canted architectural shard */}
-          <polygon
-            points="110,74 316,104 282,344 82,302"
-            fill="url(#akariPlaneGlass)"
-            stroke="rgba(244, 235, 221, 0.22)"
-            strokeWidth="1"
-          />
-
-          {/* Sculptural illuminated vermilion sphere / disc */}
-          <circle
-            cx="222"
-            cy="208"
-            r="96"
-            fill="url(#akariOrbCore)"
-          />
-          <circle
-            cx="222"
-            cy="208"
-            r="96"
-            stroke="rgba(244, 235, 221, 0.28)"
-            strokeWidth="1"
-          />
-
-          {/* Translucent foreground architectural prism overlapping sphere */}
-          <polygon
-            points="148,148 334,126 304,334 128,368"
-            fill="url(#akariPlanePrimary)"
-            style={{ mixBlendMode: 'screen' }}
-          />
-          <polygon
-            points="148,148 334,126 304,334 128,368"
-            stroke="rgba(244, 235, 221, 0.35)"
-            strokeWidth="0.9"
-          />
-        </svg>
+        <div className="mt-3 pt-2.5 border-t border-cream/30 flex items-end justify-between gap-3">
+          <div>
+            <div className="font-anton text-xl sm:text-2xl leading-none tracking-tight uppercase">
+              BUILT WITH SPINE.
+            </div>
+            <div className="font-space text-[10px] tracking-[0.16em] uppercase text-cream/85 mt-1">
+              NO TEMPLATES · NO FILLER
+            </div>
+          </div>
+          <span className="font-serif text-2xl font-black leading-none text-ink bg-cream px-2 py-1 border border-ink">
+            朱
+          </span>
+        </div>
       </div>
 
-      {/* Layer 3 (Foreground): Expressive sculptural vermilion brushstroke & precision gold frame */}
+      {/* Expressive Painterly Brush Stroke accent bridging the collage edge */}
       <div
-        ref={frontLayerRef}
-        className="stmt-visual-piece absolute inset-0 pointer-events-none will-change-transform"
+        ref={brushOverlayRef}
+        aria-hidden="true"
+        className="stmt-poster-item absolute -bottom-1 right-6 sm:right-12 w-40 sm:w-52 z-30 pointer-events-none will-change-transform"
       >
-        <svg viewBox="0 0 420 450" className="w-full h-full" fill="none">
-          <defs>
-            <linearGradient id="akariBrushSheen" x1="0%" y1="20%" x2="100%" y2="85%">
-              <stop offset="0%" stopColor="#F0784D" />
-              <stop offset="48%" stopColor="#C83E17" />
-              <stop offset="100%" stopColor="#7C2008" />
-            </linearGradient>
-            <filter id="akariBrushShadow" x="-15%" y="-15%" width="130%" height="130%">
-              <feDropShadow dx="0" dy="14" stdDeviation="12" floodColor="#0D0A09" floodOpacity="0.65" />
-            </filter>
-          </defs>
-
-          {/* Sculptural brushstroke sweeping diagonally across the geometric planes */}
-          <g className="stmt-brush-sweep" filter="url(#akariBrushShadow)">
-            <path
-              className="stmt-brush-stroke"
-              d="M52 292C96 226 168 176 246 154C294 140 342 136 376 144C348 162 294 178 242 204C178 236 124 282 78 330C66 322 56 308 52 292Z"
-              fill="url(#akariBrushSheen)"
-            />
-            <path
-              className="stmt-brush-stroke"
-              d="M72 284C132 222 214 176 346 146"
-              stroke="rgba(244, 235, 221, 0.5)"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-            />
-            <path
-              className="stmt-brush-stroke"
-              d="M96 312C152 256 228 214 316 184"
-              stroke="#5A1505"
-              strokeOpacity="0.7"
-              strokeWidth="2.6"
-              strokeLinecap="round"
-            />
-          </g>
-
-          {/* Crisp floating muted-gold precision frame & datum accent */}
-          <rect
-            x="64"
-            y="84"
-            width="284"
-            height="284"
-            stroke="#B59A69"
-            strokeOpacity="0.48"
-            strokeWidth="1"
-          />
-          <line
-            x1="44"
-            y1="368"
-            x2="376"
-            y2="368"
-            stroke="rgba(244, 235, 221, 0.25)"
-            strokeWidth="0.9"
-          />
-          <circle cx="348" cy="84" r="3.5" fill="#C83E17" />
-        </svg>
-      </div>
-
-      {/* Slowly drifting micro editorial metadata anchored to the sculpture */}
-      <div
-        ref={driftMarkRef}
-        className="stmt-visual-piece absolute -bottom-2 right-2 sm:right-4 bg-ink-deep/95 border border-gold/45 px-3 py-1.5 flex items-center gap-3 font-space text-[10px] tracking-widest uppercase text-cream/85 shadow-xl"
-      >
-        <span className="w-1.5 h-1.5 bg-vermilion inline-block" />
-        <span>FORM // 02</span>
-        <span className="text-gold">CREATIVE × TECH</span>
+        <BrushStroke className="w-full h-auto" color="#B59A69" />
       </div>
     </div>
   );
@@ -284,124 +197,131 @@ function AkariSculpturalAnchor({
 export default function BrandStatement() {
   const sectionRef = useRef(null);
   const headlineRef = useRef(null);
-  const visualWrapRef = useRef(null);
-  const backLayerRef = useRef(null);
-  const midLayerRef = useRef(null);
-  const frontLayerRef = useRef(null);
-  const orbitRingRef = useRef(null);
-  const driftMarkRef = useRef(null);
+  const collageRef = useRef(null);
+  const posterPlateRef = useRef(null);
+  const vermilionTicketRef = useRef(null);
+  const numeralRef = useRef(null);
+  const brushOverlayRef = useRef(null);
+  const headlineBrushRef = useRef(null);
   const principleIntroRef = useRef(null);
-  const pillarsRef = useRef(null);
+  const ledgerRef = useRef(null);
 
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      // 1. Staggered clip-path reveal on manifesto headline lines
+      // 1. Staggered masked clip-path reveal on manifesto headline lines
       gsap.fromTo(
-        '.stmt-clip-line',
+        '.stmt-mask-line',
         {
           clipPath: 'inset(0% 0% 100% 0%)',
-          y: 36,
-          opacity: 0,
+          y: 44,
         },
         {
           clipPath: 'inset(0% 0% 0% 0%)',
           y: 0,
-          opacity: 1,
-          duration: 1.05,
-          stagger: 0.14,
+          duration: 0.95,
+          stagger: 0.13,
           ease: 'power4.out',
           scrollTrigger: {
             trigger: headlineRef.current,
-            start: 'top 82%',
+            start: 'top 80%',
             once: true,
           },
         }
       );
 
-      // 2. Sculptural visual anchor assembly reveal
+      // 2. Canted DESERVE block & headline brush wipe
       gsap.fromTo(
-        '.stmt-visual-piece',
+        '.stmt-canted-tag',
+        { x: -24, opacity: 0, rotate: -5 },
         {
-          opacity: 0,
-          y: 28,
-          scale: 0.94,
-        },
+          x: 0,
+          opacity: 1,
+          rotate: -2,
+          duration: 0.85,
+          delay: 0.28,
+          ease: 'back.out(1.6)',
+          scrollTrigger: {
+            trigger: headlineRef.current,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+
+      if (headlineBrushRef.current) {
+        gsap.fromTo(
+          headlineBrushRef.current,
+          { scaleX: 0, opacity: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            opacity: 1,
+            duration: 0.8,
+            delay: 0.42,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: headlineRef.current,
+              start: 'top 80%',
+              once: true,
+            },
+          }
+        );
+      }
+
+      // 3. Editorial Poster Collage layered entrance
+      gsap.fromTo(
+        '.stmt-poster-item',
+        { opacity: 0, y: 32 },
         {
           opacity: 1,
           y: 0,
-          scale: 1,
-          duration: 1.15,
-          stagger: 0.14,
+          duration: 0.9,
+          stagger: 0.12,
           ease: 'power3.out',
           scrollTrigger: {
-            trigger: visualWrapRef.current,
+            trigger: collageRef.current,
             start: 'top 82%',
             once: true,
           },
         }
       );
 
-      // 2.5 Sculptural brushstroke directional sweep reveal
-      gsap.fromTo(
-        '.stmt-brush-sweep',
-        { clipPath: 'inset(0% 100% 0% 0%)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0%)',
-          duration: 1.15,
-          delay: 0.32,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: visualWrapRef.current,
-            start: 'top 82%',
-            once: true,
-          },
-        }
-      );
-
-      // 3. Continuous slow cinematic motion on sculpture layers & orbit ring
-      if (orbitRingRef.current) {
-        gsap.to(orbitRingRef.current, {
-          rotation: 360,
-          duration: 48,
-          repeat: -1,
+      // 4. Subtle scroll-scrub depth across poster plate vs overlapping ticket
+      if (posterPlateRef.current && vermilionTicketRef.current) {
+        gsap.to(posterPlateRef.current, {
+          y: -18,
           ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1,
+          },
+        });
+
+        gsap.to(vermilionTicketRef.current, {
+          y: 14,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 1,
+          },
         });
       }
 
-      if (midLayerRef.current) {
-        gsap.to(midLayerRef.current, {
-          y: -10,
-          rotation: 1.4,
-          duration: 5.5,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-
-      if (driftMarkRef.current) {
-        gsap.to(driftMarkRef.current, {
-          y: -7,
-          x: -4,
-          duration: 4.8,
-          repeat: -1,
-          yoyo: true,
-          ease: 'sine.inOut',
-        });
-      }
-
-      // 4. Guiding principle lead-in reveal
+      // 5. Guiding principle & editorial ledger sequential reveal
       if (principleIntroRef.current) {
         gsap.fromTo(
           principleIntroRef.current,
-          { opacity: 0, y: 24 },
+          { opacity: 0, y: 26 },
           {
             opacity: 1,
             y: 0,
-            duration: 0.9,
+            duration: 0.85,
             ease: 'power3.out',
             scrollTrigger: {
               trigger: principleIntroRef.current,
@@ -412,20 +332,36 @@ export default function BrandStatement() {
         );
       }
 
-      // 5. Three editorial principles sequential scroll entrance
-      if (pillarsRef.current) {
+      if (ledgerRef.current) {
         gsap.fromTo(
-          '.stmt-pillar',
-          { opacity: 0, y: 28 },
+          '.stmt-ledger-row',
+          { opacity: 0, x: -24 },
           {
             opacity: 1,
-            y: 0,
-            duration: 0.85,
-            stagger: 0.15,
+            x: 0,
+            duration: 0.8,
+            stagger: 0.16,
             ease: 'power3.out',
             scrollTrigger: {
-              trigger: pillarsRef.current,
-              start: 'top 86%',
+              trigger: ledgerRef.current,
+              start: 'top 85%',
+              once: true,
+            },
+          }
+        );
+
+        gsap.fromTo(
+          '.stmt-ledger-rule',
+          { scaleX: 0, transformOrigin: 'left center' },
+          {
+            scaleX: 1,
+            duration: 0.9,
+            stagger: 0.16,
+            delay: 0.15,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: ledgerRef.current,
+              start: 'top 85%',
               once: true,
             },
           }
@@ -433,7 +369,7 @@ export default function BrandStatement() {
       }
     }, sectionRef);
 
-    // 6. Smooth cursor parallax for the sculptural visual anchor (desktop fine pointers)
+    // 6. Subtle pointer parallax on the right-side print collage (desktop fine pointers)
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     const sectionEl = sectionRef.current;
 
@@ -441,33 +377,26 @@ export default function BrandStatement() {
       return () => ctx.revert();
     }
 
-    const backX = gsap.quickTo(backLayerRef.current, 'x', { duration: 0.9, ease: 'power3.out' });
-    const backY = gsap.quickTo(backLayerRef.current, 'y', { duration: 0.9, ease: 'power3.out' });
-    const midX = gsap.quickTo(midLayerRef.current, 'x', { duration: 0.85, ease: 'power3.out' });
-    const midY = gsap.quickTo(midLayerRef.current, 'y', { duration: 0.85, ease: 'power3.out' });
-    const frontX = gsap.quickTo(frontLayerRef.current, 'x', { duration: 0.75, ease: 'power3.out' });
-    const frontY = gsap.quickTo(frontLayerRef.current, 'y', { duration: 0.75, ease: 'power3.out' });
+    const plateX = gsap.quickTo(posterPlateRef.current, 'x', { duration: 0.8, ease: 'power3.out' });
+    const ticketX = gsap.quickTo(vermilionTicketRef.current, 'x', { duration: 0.7, ease: 'power3.out' });
+    const numX = gsap.quickTo(numeralRef.current, 'x', { duration: 0.75, ease: 'power3.out' });
+    const brushX = gsap.quickTo(brushOverlayRef.current, 'x', { duration: 0.65, ease: 'power3.out' });
 
     const handleMouseMove = (e) => {
       const rect = sectionEl.getBoundingClientRect();
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
-      const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
 
-      backX(nx * -8);
-      backY(ny * -6);
-      midX(nx * 10);
-      midY(ny * 8);
-      frontX(nx * 18);
-      frontY(ny * 14);
+      plateX(nx * -8);
+      ticketX(nx * 14);
+      numX(nx * 10);
+      brushX(nx * 18);
     };
 
     const handleMouseLeave = () => {
-      backX(0);
-      backY(0);
-      midX(0);
-      midY(0);
-      frontX(0);
-      frontY(0);
+      plateX(0);
+      ticketX(0);
+      numX(0);
+      brushX(0);
     };
 
     sectionEl.addEventListener('mousemove', handleMouseMove, { passive: true });
@@ -483,199 +412,230 @@ export default function BrandStatement() {
   return (
     <section
       ref={sectionRef}
-      className="relative pt-20 md:pt-28 pb-0 bg-ink text-cream border-b-2 border-ink overflow-hidden selection:bg-vermilion selection:text-cream"
+      className="relative pt-16 md:pt-24 pb-0 bg-ink text-cream border-b-2 border-ink overflow-hidden selection:bg-vermilion selection:text-cream"
     >
-      {/* Subtle Paper Grain & Atmospheric Ink Depth */}
+      {/* Print-inspired Paper Grain & Faint Halftone Dot Texture */}
       <div className="absolute inset-0 bg-grain-dark opacity-90 pointer-events-none" />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{
-          background:
-            'radial-gradient(ellipse 55% 50% at 76% 36%, rgba(200, 62, 23, 0.11) 0%, rgba(33, 27, 24, 0) 70%)',
-        }}
+      <div className="absolute inset-0 bg-halftone-light opacity-[0.06] pointer-events-none" />
+
+      {/* Vertical Japanese Editorial Margin Annotation */}
+      <VerticalJapaneseGuide
+        text="信 念 • ボ ー ル ド 実 行"
+        color="text-gold/75"
+        lineColor="bg-gold/25"
       />
 
-      {/* Thin Editorial Grid Lines & Faint Technical Markings */}
-      <div className="max-w-7xl mx-auto px-6 lg:px-14 relative z-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-14 relative z-10 md:pl-14 lg:pl-20">
+        {/* Technical Editorial Grid Hairlines & Registration Marks */}
         <div
           aria-hidden="true"
-          className="hidden lg:block absolute inset-y-0 left-[61%] w-[1px] bg-cream/[0.07] pointer-events-none"
-        />
-        <div
-          aria-hidden="true"
-          className="hidden lg:block absolute top-14 left-6 right-6 h-[1px] bg-gold/10 pointer-events-none"
+          className="hidden lg:block absolute inset-y-0 left-[60%] w-[1px] bg-cream/15 pointer-events-none"
         />
 
-        {/* Subtle Corner Registration Marks */}
-        <div aria-hidden="true" className="hidden md:block pointer-events-none">
-          <span className="absolute top-0 left-6 lg:left-14 text-gold/40 font-mono text-xs leading-none">+</span>
-          <span className="absolute top-0 right-6 lg:right-14 text-gold/40 font-mono text-xs leading-none">+</span>
-        </div>
-
-        {/* Top Editorial Index Bar */}
-        <div className="flex items-center justify-between pb-4 border-b border-cream/20 mb-12 md:mb-16 font-space text-[11px] sm:text-xs tracking-widest uppercase">
+        {/* Top Print-Index Masthead */}
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-2 border-cream/25 mb-10 md:mb-14 font-space text-[11px] sm:text-xs tracking-widest uppercase">
           <div className="flex items-center gap-3">
-            <span className="w-2.5 h-2.5 bg-vermilion inline-block shrink-0" />
-            <span className="text-vermilion font-bold">02 // BRAND STATEMENT</span>
+            <span className="w-3 h-3 bg-[#C83E17] inline-block shrink-0" />
+            <span className="text-[#C83E17] font-bold">02 // BRAND STATEMENT</span>
             <span className="text-cream/45 hidden sm:inline">[STUDIO MANIFESTO]</span>
           </div>
-          <div className="flex items-center gap-3">
-            <span className="text-gold/80 hidden md:inline font-mono text-[10px]">
-              35.6762° N // 139.6503° E
+          <div className="flex items-center gap-4">
+            <span className="text-gold font-mono text-[10px] hidden sm:inline">
+              ISSUE 02 · PRINT &amp; CODE
             </span>
-            <span className="text-cream/60 text-[10px] font-bold">AKARI STUDIOS</span>
+            <span className="font-serif text-base font-black text-[#C83E17]">信念</span>
+            <span className="text-cream/70 font-bold text-[10px]">AKARI STUDIOS</span>
           </div>
         </div>
 
-        {/* ASYMMETRIC EDITORIAL MANIFESTO: Left ~60-65% Typography / Right ~35-40% Sculptural Anchor */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 xl:gap-14 items-center">
-          {/* Left 7 Cols (~58-62%): Oversized Manifesto Typography */}
-          <div ref={headlineRef} className="lg:col-span-7 select-none space-y-4">
-            <div className="flex items-center gap-3 font-space text-[10px] sm:text-[11px] tracking-[0.22em] text-gold uppercase">
-              <span className="w-8 h-[1px] bg-gold/60 inline-block" />
-              <span>MANIFESTO — 02</span>
+        {/* ASYMMETRIC POSTER COMPOSITION: Left ~60% Typography / Right ~40% Editorial Collage */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 xl:gap-12 items-center relative">
+          {/* Left 7 Cols (~60%): Oversized Typography as Graphic Design */}
+          <div ref={headlineRef} className="lg:col-span-7 relative select-none">
+            {/* Ghost Cropped Background Numeral for Poster Scale Tension */}
+            <div
+              aria-hidden="true"
+              className="hidden sm:block absolute -top-10 -left-6 font-anton text-[12rem] lg:text-[15rem] leading-none text-cream/[0.04] pointer-events-none select-none"
+            >
+              02
             </div>
 
-            <h2 className="uppercase">
-              <span className="block overflow-hidden py-1 -my-1">
-                <span className="stmt-clip-line block font-anton text-[clamp(2.85rem,6vw,6.2rem)] leading-[0.86] text-cream tracking-tight">
-                  GOOD IDEAS
-                </span>
-              </span>
+            <div className="relative z-10 space-y-2 sm:space-y-3">
+              {/* Top Micro-tag + Technical Arrow */}
+              <div className="flex items-center gap-3 font-space text-[10px] sm:text-[11px] font-bold tracking-[0.22em] text-gold uppercase pb-2">
+                <span>MANIFESTO</span>
+                <span className="w-10 h-[1px] bg-gold/60 inline-block" />
+                <span>↘</span>
+              </div>
 
-              <span className="block overflow-hidden py-1 -my-1 pl-4 sm:pl-10 lg:pl-14 mt-1.5 sm:mt-2">
-                <span className="stmt-clip-line flex items-center gap-4 sm:gap-6 font-anton text-[clamp(2.85rem,6vw,6.2rem)] leading-[0.86] text-cream/95 tracking-tight">
-                  <span>DESERVE</span>
-                  <span className="hidden sm:inline-flex items-center gap-2 font-space text-[10px] tracking-[0.2em] text-gold/80 font-semibold border border-gold/30 px-2.5 py-1 translate-y-[-0.1em]">
-                    INTENT × CRAFT
+              <h2 className="uppercase">
+                {/* LINE 1: GOOD IDEAS (Flush left, tight condensed Anton) */}
+                <span className="block overflow-hidden py-1 -my-1">
+                  <span className="stmt-mask-line block font-anton text-[clamp(3.15rem,7.2vw,6.8rem)] leading-[0.84] text-cream tracking-tight">
+                    GOOD IDEAS
                   </span>
                 </span>
-              </span>
 
-              <span className="block overflow-hidden py-2 -my-2 mt-2 sm:mt-3">
-                <span
-                  className="stmt-clip-line flex items-baseline gap-4 sm:gap-6 flex-wrap font-anton text-[clamp(3.05rem,6.5vw,6.85rem)] leading-[0.85] tracking-tight"
-                  style={{ color: '#C83E17' }}
-                >
-                  <span className="relative inline-block">
-                    BOLD EXECUTION.
-                    <span
-                      aria-hidden="true"
-                      className="block h-[3px] w-full mt-2 bg-gradient-to-r from-[#C83E17] via-[#E05326] to-transparent"
-                    />
+                {/* LINE 2: DESERVE (Offset right + overlapping canted Vermilion graphic stamp) */}
+                <span className="relative block pt-2 sm:pt-3">
+                  <span className="stmt-canted-tag inline-flex items-center gap-2 -rotate-2 bg-[#C83E17] text-cream border-2 border-cream px-2.5 py-0.5 font-space text-[10px] sm:text-xs font-bold tracking-[0.18em] uppercase shadow-[4px_4px_0px_#F4EBDD] mb-2 sm:mb-0 sm:mr-4 align-middle">
+                    <span>02 // NO COMPROMISE</span>
                   </span>
-                  <span className="inline-block translate-y-[-0.18em] sm:translate-y-[-0.24em]">
-                    <InkanStamp size="sm" />
+
+                  <span className="inline-block overflow-hidden py-1 -my-1 align-middle">
+                    <span className="stmt-mask-line inline-block font-anton text-[clamp(3.15rem,7.2vw,6.8rem)] leading-[0.84] text-cream tracking-tight">
+                      DESERVE
+                    </span>
                   </span>
                 </span>
-              </span>
-            </h2>
+
+                {/* LINE 3: BOLD EXECUTION. (Strongest visual anchor: Cream/Vermilion contrast block + oversized vermilion + BrushStroke) */}
+                <span className="relative block pt-3 sm:pt-4">
+                  <span className="block overflow-hidden py-2 -my-2">
+                    <span className="stmt-mask-line flex flex-wrap items-baseline gap-3 sm:gap-5">
+                      <span className="inline-block bg-cream text-ink border-2 border-ink px-3 sm:px-5 py-0.5 shadow-[6px_6px_0px_#C83E17] font-anton italic text-[clamp(3.25rem,7.6vw,7.2rem)] leading-[0.84] tracking-tight">
+                        BOLD
+                      </span>
+                      <span
+                        className="font-anton text-[clamp(3.35rem,7.8vw,7.45rem)] leading-[0.84] tracking-tight"
+                        style={{ color: '#C83E17' }}
+                      >
+                        EXECUTION.
+                      </span>
+                      <span className="inline-block translate-y-[-0.15em] sm:translate-y-[-0.22em]">
+                        <InkanStamp size="sm" />
+                      </span>
+                    </span>
+                  </span>
+
+                  {/* Painterly Cream Brush Underline beneath BOLD EXECUTION. */}
+                  <div
+                    ref={headlineBrushRef}
+                    aria-hidden="true"
+                    className="mt-3 sm:mt-4 ml-12 sm:ml-36 w-48 sm:w-72 md:w-80 pointer-events-none"
+                  >
+                    <BrushStroke className="w-full h-auto" color="#F4EBDD" />
+                  </div>
+                </span>
+              </h2>
+            </div>
           </div>
 
-          {/* Right 5 Cols (~38-42%): Abstract Sculptural Akari Visual Anchor */}
-          <div className="lg:col-span-5 relative pt-2 lg:pt-0">
-            <AkariSculpturalAnchor
-              wrapperRef={visualWrapRef}
-              backLayerRef={backLayerRef}
-              midLayerRef={midLayerRef}
-              frontLayerRef={frontLayerRef}
-              orbitRingRef={orbitRingRef}
-              driftMarkRef={driftMarkRef}
+          {/* Right 5 Cols (~40%): Brutalist Brand Editorial Collage */}
+          <div className="lg:col-span-5 relative">
+            <EditorialPosterCollage
+              collageRef={collageRef}
+              posterPlateRef={posterPlateRef}
+              vermilionTicketRef={vermilionTicketRef}
+              numeralRef={numeralRef}
+              brushOverlayRef={brushOverlayRef}
             />
           </div>
         </div>
 
-        {/* GUIDING PRINCIPLE — Editorial Statement & Three Structured Pillars */}
-        <div className="mt-16 md:mt-24 pt-12 md:pt-14 border-t border-cream/20">
-          {/* Guiding Principle Statement (Unboxed, strong editorial typography) */}
+        {/* GUIDING PRINCIPLE — Expressive Print Spread (No generic bordered box) */}
+        <div className="mt-16 md:mt-24 pt-10 md:pt-12 border-t-2 border-cream/25">
           <div
             ref={principleIntroRef}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start pb-12 md:pb-14 border-b border-cream/15"
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-start pb-12 border-b-2 border-cream/20"
           >
-            <div className="lg:col-span-4 space-y-2">
-              <div className="font-space text-xs font-bold text-vermilion uppercase tracking-widest flex items-center gap-2.5">
-                <span className="w-2 h-2 bg-vermilion inline-block" />
-                <span>THE GUIDING PRINCIPLE</span>
+            <div className="lg:col-span-4 space-y-3">
+              <div className="inline-flex items-center gap-2 bg-cream text-ink px-3 py-1 font-space text-[11px] font-bold uppercase tracking-widest border border-ink shadow-[4px_4px_0px_#C83E17]">
+                <span>02.A // GUIDING PRINCIPLE</span>
               </div>
-              <p className="font-space text-[11px] text-gold/80 uppercase tracking-[0.18em]">
-                STRATEGY · DESIGN · ENGINEERING
-              </p>
+              <div className="font-space text-[11px] text-gold uppercase tracking-[0.2em] pt-1 flex items-center gap-2">
+                <span>STRATEGY</span>
+                <span className="text-[#C83E17]">×</span>
+                <span>CREATIVITY</span>
+                <span className="text-[#C83E17]">×</span>
+                <span>TECHNOLOGY</span>
+              </div>
             </div>
 
-            <div className="lg:col-span-8 relative lg:pl-8 lg:border-l lg:border-gold/30">
-              <p className="font-sans text-xl sm:text-2xl md:text-[1.72rem] text-cream font-medium leading-[1.35] tracking-tight max-w-3xl">
-                We believe every business deserves a digital presence that reflects its potential.{' '}
-                <span className="text-cream/75">
-                  We combine strategic thinking, creativity and technology to make that happen.
+            <div className="lg:col-span-8 relative">
+              <p className="font-sans text-xl sm:text-2xl md:text-[1.85rem] text-cream font-medium leading-[1.3] tracking-tight">
+                We believe every business deserves a digital presence that{' '}
+                <span className="underline decoration-[#C83E17] decoration-2 underline-offset-4 text-cream">
+                  reflects its potential
                 </span>
+                . We combine strategic thinking, creativity and technology to make that happen.
               </p>
             </div>
           </div>
 
-          {/* Three Structured Editorial Principles (No generic boxes) */}
-          <div
-            ref={pillarsRef}
-            className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-cream/15 pt-2"
-          >
-            {PRINCIPLES.map((item, idx) => (
-              <div
-                key={item.num}
-                className={`stmt-pillar py-8 md:py-10 ${
-                  idx === 0
-                    ? 'md:pr-8'
-                    : idx === 1
-                    ? 'md:px-8'
-                    : 'md:pl-8'
-                } relative group`}
-              >
-                <div className="flex items-start justify-between gap-4 mb-5">
-                  <span className="font-anton text-5xl sm:text-6xl leading-none text-cream/20 group-hover:text-vermilion transition-colors duration-500">
-                    {item.num}
-                  </span>
-                  <span className="font-space text-[10px] tracking-[0.2em] uppercase text-gold/75 pt-1">
-                    PILLAR // {item.num}
-                  </span>
+          {/* THREE PRINCIPLES — Asymmetric Editorial Ledger Rows (No generic 3-column SaaS cards) */}
+          <div ref={ledgerRef} className="py-6 md:py-10 space-y-2">
+            {PRINCIPLES.map((item) => {
+              const numStyles =
+                item.numVariant === 'cream-block'
+                  ? 'bg-cream text-ink border-2 border-ink px-3 py-0.5 shadow-[4px_4px_0px_#C83E17]'
+                  : item.numVariant === 'gold'
+                  ? 'text-gold'
+                  : 'text-[#C83E17]';
+
+              return (
+                <div
+                  key={item.num}
+                  className={`stmt-ledger-row ${item.offsetClass} py-5 sm:py-6 border-b border-cream/15 last:border-b-0 group`}
+                >
+                  <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-4 md:gap-8">
+                    {/* Left: Oversized Number + Title */}
+                    <div className="flex items-baseline gap-4 sm:gap-6 shrink-0">
+                      <span
+                        className={`font-anton text-5xl sm:text-6xl md:text-7xl leading-none tracking-tight ${numStyles}`}
+                      >
+                        {item.num}
+                      </span>
+
+                      <div className="space-y-1">
+                        <div className="font-space text-[10px] tracking-[0.22em] uppercase text-cream/45">
+                          {item.code}
+                        </div>
+                        <h3 className="font-anton text-2xl sm:text-3xl md:text-4xl uppercase tracking-tight text-cream group-hover:text-[#C83E17] transition-colors duration-300">
+                          {item.title}
+                        </h3>
+                      </div>
+                    </div>
+
+                    {/* Center: Kinetic Technical Hairline Rule */}
+                    <div
+                      aria-hidden="true"
+                      className="stmt-ledger-rule hidden lg:block flex-1 h-[1px] bg-cream/25 group-hover:bg-[#C83E17] transition-colors duration-300 mx-4"
+                    />
+
+                    {/* Right: Supporting Line + Graphic Marker */}
+                    <div className="flex items-center justify-between md:justify-end gap-4 shrink-0">
+                      <p className="font-sans text-base sm:text-lg text-cream/85 font-medium">
+                        {item.subtitle}
+                      </p>
+                      <span
+                        aria-hidden="true"
+                        className="w-8 h-8 border border-cream/30 flex items-center justify-center font-space text-sm text-gold group-hover:bg-[#C83E17] group-hover:text-cream group-hover:border-[#C83E17] group-hover:translate-x-1 transition-all duration-300"
+                      >
+                        {item.symbol}
+                      </span>
+                    </div>
+                  </div>
                 </div>
-
-                <div className="h-[1px] w-10 bg-vermilion mb-4 transition-all duration-500 group-hover:w-16" />
-
-                <h3 className="font-space text-sm sm:text-base font-bold tracking-[0.14em] uppercase text-cream mb-2">
-                  {item.title}
-                </h3>
-
-                <p className="font-sans text-sm sm:text-base text-cream/70 leading-relaxed">
-                  {item.subtitle}
-                </p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
 
-      {/* REFINED SEAMLESS BOTTOM TICKER */}
-      <div className="relative w-full overflow-hidden py-4 mt-12 md:mt-16 border-y border-cream/20 bg-ink-deep text-cream">
-        {/* Subtle edge vignette so ticker glides cleanly out of the canvas */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-20 z-10 bg-gradient-to-r from-ink-deep to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-20 z-10 bg-gradient-to-l from-ink-deep to-transparent"
-        />
-
-        <div className="flex w-fit animate-marquee" style={{ animationDuration: '26s' }}>
+      {/* HIGH-CONTRAST VERMILION KINETIC TICKER BAND */}
+      <div className="relative w-full overflow-hidden py-3.5 sm:py-4 mt-10 md:mt-14 border-t-2 border-cream/30 bg-[#C83E17] text-cream">
+        <div className="flex w-fit animate-marquee" style={{ animationDuration: '24s' }}>
           {[0, 1, 2, 3].map((copyIdx) => (
             <div key={copyIdx} className="flex shrink-0 items-center">
               {TICKER_ITEMS.map((text, idx) => (
                 <div
                   key={idx}
-                  className="flex items-center gap-6 whitespace-nowrap px-6 font-anton text-xl sm:text-2xl md:text-3xl tracking-wide uppercase"
+                  className="flex items-center gap-6 whitespace-nowrap px-5 sm:px-7 font-anton text-2xl sm:text-3xl tracking-wide uppercase"
                 >
-                  <span className="text-cream/95">{text}</span>
+                  <span className="text-cream">{text}</span>
                   <span
-                    className="text-lg sm:text-xl font-space font-bold"
-                    style={{ color: '#C83E17' }}
+                    className="text-xl sm:text-2xl font-space font-bold text-ink"
                     aria-hidden="true"
                   >
                     ✳
